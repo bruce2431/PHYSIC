@@ -2525,7 +2525,7 @@ F_{\mu\nu}\tilde F^{\mu\nu}
 \]
 
 \newpage
-\section{经典电磁理论}
+\section{静电场}
 \subsection{库仑定律}
 在高中我们就学习过，真空中两个静止点电荷之间的相互作用力为
 
@@ -3176,6 +3176,8 @@ W=\dfrac12 CU^2=\dfrac12\dfrac{\varepsilon S}{d}(Ed)^2=\dfrac12\varepsilon E^2\,
 w=\dfrac12\varepsilon E^2.
 \]
 
+\newpage
+\section{磁场}
 
 \subsection{电流和磁场}
 
@@ -3407,28 +3409,20 @@ B=\dfrac{\mu_0 I}{4\pi a}\left(\sin\theta_1+\sin\theta_2\right),
 
 这个力到底作用在谁身上？把电流元翻译成电荷的语言：\(\mathrm dl\) 里带着电荷 \(q\)，它们正以速度 \(\vec v\) 漂移，\(I\,\mathrm d\vec l=\mathrm dq\,\vec v\)。代入上式，单个以 \(\vec v\) 运动的电荷在磁场中受力
 \[
-    \vec F=q\vec v\times\vec B .
+   d \vec F=dq\vec v\times\vec B .
 \]
 称它为\textbf{洛伦兹力}。它有个立刻要命的特点：\(\vec F\) 始终垂直于 \(\vec v\)，所以磁场从来不对电荷做功，只改变运动方向。带电粒子以速度 \(\vec v\perp\vec B\) 射入匀强磁场时便只能做匀速圆周运动：
 \[
 qvB=\dfrac{mv^{2}}{R},\qquad R=\dfrac{mv}{qB},\qquad T=\dfrac{2\pi m}{qB}.
 \]
 周期与速度无关，这是回旋加速器能工作的根基——换个速度，绕一圈的时间一样，只要把交变电场的频率钉在 \(1/T\) 上就行。
-
-\subsection{运动电荷的磁场：只有一个场}
 \label{sec:moving-charge-field}
 
 现在把视角倒过来。一个静止的点电荷在周围给出熟悉的电场 \(E=kq/r^{2}\)。把它推起来以速度 \(\vec v\) 运动，它就成了一段电流 \(q\vec v\)，按毕奥-萨伐尔定律在远处产生磁场
 \[
-\vec B=k\dfrac{q\vec v\times\hat{\vec r}}{r^{2}}=\dfrac{1}{c^{2}}\vec v\times\vec E ,
+\vec B=k\dfrac{q\vec v\times\hat{\vec r}}{r^{2}}=k' \vec v\times\vec E ,
 \]
-其中用到 \(c^{2}=1/(\varepsilon_0\mu_0)=4\pi k/\mu_0\)。写出这一行时先别把它当巧合：同一个运动电荷同时带着 \(\vec E\) 与 \(\vec B\)，两者只差一个速度的叉乘，量级上差 \((v/c)^{2}\)。到底哪个是本体、哪个是另一副面孔？等走到相对论再回答\textsuperscript{[\pageref{sec:em-tensor}]}，这里只用它看一个关于磁场的全局性质。
-
-磁场由矢势的旋度给出，\(\vec B=\nabla\times\vec A\)，而任何旋度的散度恒为零，所以 \(\nabla\cdot\vec B=0\)。取任意闭合曲面 \(S\)，用高斯公式：
-\[
-    \oint_S\vec B\cdot\mathrm d\vec S=\int_V\nabla\cdot\vec B\,\mathrm dV=0 .
-\]
-磁感线永远闭合，进多少就出多少。对比电场的高斯定理 \(\oint\vec E\cdot\mathrm d\vec S=q/\varepsilon_0\)，电场有电荷这个源，而磁场至今找不到“磁荷”——磁单极并不存在。这个不对称不是拼凑出来的：后面量子场论的拉格朗日量里直接给出的是旋量场与规范场的耦合，从那里看去，磁场天生就是无源场\textsuperscript{[\pageref{sec:qed-lagrangian}]}。
+写出这一行时先别把它当巧合：同一个运动电荷同时带着 \(\vec E\) 与 \(\vec B\)，两者只差一个速度的叉乘，量级上差 \((v/c)^{2}\)。到底哪个是本体、哪个是另一副面孔？等走到相对论再回答\textsuperscript{[\pageref{sec:em-tensor}]}，这里只用它看一个关于磁场的全局性质。
 
 \subsection{磁矩：一个小电流环}
 
@@ -3490,6 +3484,9 @@ B(z)=\dfrac{\mu_0IR^{2}}{2(R^{2}+z^{2})^{3/2}}
 B_n\text{ 连续},\qquad H_t\text{ 连续（界面上无自由面电流时）}.
 \]
 以后算含介质的磁场问题，靠的就是这两条和本构关系 \(\vec B=\mu\vec H\)。
+
+\newpage
+\section{变化电磁场}
 
 \subsection{变化的磁场生电场}
 
@@ -4141,216 +4138,188 @@ F^{\mu\nu}=
 
 \chapter{量子力学}
 
-经典物理在解释微观现象时接连碰壁，这几处碰壁指向同一个结论：能量与动量以小份方式交换。
+\section{从量子化到波函数}
+
+\subsection{黑体辐射、光电效应与物质波}
+
+经典物理在解释微观现象时接连碰壁，这几处碰壁最终指向同一个结论：能量与动量只能以一份一份的方式交换。按黑体辐射、光电效应、康普顿散射到电子衍射的顺序把线索排开，量子化的轮廓会自己浮现出来。
 
 黑体辐射的能量密度按波长分布，由普朗克公式给出
 \[
-  u(\lambda,T)=\frac{8\pi hc}{\lambda^5}\frac{1}{e^{hc/(\lambda k_B T)}-1},
+  u(\lambda,T)=\dfrac{8\pi hc}{\lambda^5}\dfrac{1}{e^{hc/(\lambda k_B T)}-1}.
 \]
-它在长波极限退化为瑞利--金斯公式、短波极限化为维恩公式，而实验曲线只能靠假设能量以 \(E=h\nu\) 的量子发射与吸收才拟合得上，其中 \(h=6.626\times10^{-34}\,\mathrm{J\cdot s}\)。由此推出的斯特藩--玻尔兹曼定律与维恩位移定律
+它在长波极限退化为瑞利--金斯公式，在短波极限化为维恩公式；经典电磁理论的两个极限各自只能解释一半，实验曲线却要求在整个波段上把能量按 $E=h\nu$ 一份一份地发射与吸收，其中 $h=6.626\times10^{-34}\,\mathrm{J\cdot s}$。普朗克起初只把这当作拟合曲线的数学技巧，但由此推出的斯特藩--玻尔兹曼定律与维恩位移定律
 \[
   M(T)=\sigma T^4,
   \qquad
   \lambda_{\max}T=b
 \]
-均与实验一致。
+都与实验吻合，那份“一份一份”的能量才被迫认真对待。
 
-光电效应中，光子把能量交给电子，爱因斯坦方程为
+光电效应把这份能量具体到了单个光子上。若光是一列连续波，提高光强就应让电子慢慢攒够能量逸出，也不该存在截止频率；实验却看到，低于 $\nu_0$ 的光无论多强都打不出电子，而高于 $\nu_0$ 时电子瞬时逸出、动能随频率线性增加。爱因斯坦假设光由能量 $E=h\nu$ 的粒子组成，一个光子把全部能量交给一个电子：
 \[
   E_k=h\nu-W,
   \qquad
   eU_0=h\nu-W,
 \]
-其中 \(W\) 为逸出功，\(U_0\) 为遏止电压。存在截止频率 \(\nu_0=W/h\)，低于它无论光强多大都没有光电子，这正是波动说无法解释的。
+其中 $W$ 为逸出功，$U_0$ 为遏止电压，截止频率 $\nu_0=W/h$ 随之出现。
 
-康普顿效应把光子当作携带动量 \(p=h/\lambda\) 的粒子，与静止电子弹性碰撞后波长变长。由能量守恒
+康普顿效应进一步说明光子还携带动量 $p=h/\lambda$。它与静止电子做弹性碰撞后波长变长，能量守恒
 \[
-  \frac{hc}{\lambda}+m_ec^2=\frac{hc}{\lambda'}+E_e
+  \dfrac{hc}{\lambda}+m_ec^2=\dfrac{hc}{\lambda'}+E_e
 \]
 与动量守恒
 \[
-  \frac{h}{\lambda}\vec{e}_k
-  =\frac{h}{\lambda'}\vec{e}_{k'}+\vec{p}_e
+  \dfrac{h}{\lambda}\vec{e}_k
+  =\dfrac{h}{\lambda'}\vec{e}_{k'}+\vec{p}_e
 \]
-联立，得波长偏移
+联立，给出波长偏移
 \[
   \Delta\lambda
   =\lambda'-\lambda
-  =\frac{h}{m_ec}(1-\cos\theta),
+  =\dfrac{h}{m_ec}(1-\cos\theta),
 \]
-其中 \(\theta\) 为散射角，\(\lambda_C=h/(m_ec)=2.426\times10^{-12}\,\mathrm m\) 为康普顿波长。
+其中 $\theta$ 为散射角，$\lambda_C=h/(m_ec)=2.426\times10^{-12}\,\mathrm m$ 为康普顿波长。碰撞中光子像一颗有能量、有动量的子弹，波动的连续图像在这里让位给了颗粒图像。
 
-双缝干涉则是波动图像的直接证据：两缝到场点的程差决定相位差，明暗条纹条件为
+把三个实验并排看，光在发射、吸收和碰撞中都以能量 $h\nu$、动量 $h/\lambda$ 的颗粒身份出现。德布罗意反过来把同样的两个关系安到实物粒子上：
+\[
+  \lambda=\dfrac{h}{p},
+  \qquad
+  E=\hbar\omega ,
+  \qquad
+  \hbar=\dfrac{h}{2\pi}.
+\]
+电子、中子穿过双缝时果然呈现与光相同的条纹：程差决定相位差，明暗条件为
 \[
   d\sin\theta=m\lambda
   \quad(\text{明纹}),
   \qquad
-  d\sin\theta=\left(m+\frac12\right)\lambda
+  d\sin\theta=\left(m+\dfrac12\right)\lambda
   \quad(\text{暗纹}),
 \]
 强度按
 \[
-  I=I_{\max}\cos^2\left(\frac{\pi d\sin\theta}{\lambda}\right)
+  I=I_{\max}\cos^2\left(\dfrac{\pi d\sin\theta}{\lambda}\right)
 \]
-分布。电子、中子等粒子穿过双缝时也呈现同样的条纹，粒子性与波动性由此统一为德布罗意关系
+分布；单个电子逐个打出的点起初杂乱无章，积累多了却自动排成这条曲线。粒子性与波动性由此在同一个关系式里统一起来。
+
+\subsection{复振幅与波函数的基本形式}
+
+那么“粒子是波”究竟该写成一个什么样的数学对象？双缝干涉给出了最直接的线索。设两缝到达屏上某点的分振幅为
 \[
-  \lambda=\frac{h}{p},
+  E_1=E_0\cos(\omega t),\qquad E_2=E_0\cos(\omega t+\delta),
+\]
+其中相位差 $\delta=\dfrac{2\pi}{\lambda}\Delta r$ 由程差 $\Delta r$ 给出。叠加后总振幅
+\[
+  E=E_1+E_2=2E_0\cos\left(\dfrac{\delta}{2}\right)\cos\left(\omega t+\dfrac{\delta}{2}\right),
+\]
+强度正比于振幅平方：
+\[
+  I\propto \left[2E_0\cos\left(\dfrac{\delta}{2}\right)\right]^2,
   \qquad
-  E=\hbar\omega .
+  I=I_{\max}\cos^2\left(\dfrac{\delta}{2}\right)
+  =I_{\max}\cos^2\left(\dfrac{\pi\Delta r}{\lambda}\right).
 \]
+条纹位置完全由相位差控制，而电子落点的概率也服从同一条曲线——相位差就是后面波函数的核心。
 
-在我刚开始学习量子力学的时候，最让我苦恼的就是这个波函数到底是个什么，上网上找视频看都说是个波包，至于为什么是个波包，数学形式是什么样子的，我不知道，也没人说，大概因为他们都是很厉害的数学家吧（数学好的人讲物理很难听懂）。而且还有一个神乎其神的量子坍缩，说得量子力学很高大上的呢。
+用欧拉公式 $e^{i\theta}=\cos\theta+i\sin\theta$ 把三角叠加收成复指数：
+\[
+  \tilde E=E_0e^{i\omega t}+E_0e^{i(\omega t+\delta)}
+  =2E_0e^{i(\omega t+\delta/2)}\cos\left(\dfrac{\delta}{2}\right),
+\]
+取模平方立刻还原同一强度公式。实部负责振荡，模与相位负责叠加与干涉，这正是量子力学坚持用复振幅描述波的理由。把相位里的空间部分写成位置矢量的函数，并考虑任意传播方向，单色平面波写成
+\[
+  \varphi(\vec r,t)=A e^{i(\vec k\cdot\vec r-\omega t)}.
+\]
+代入德布罗意与爱因斯坦关系 $\vec k=\vec p/\hbar$、$\omega=E/\hbar$，得到波函数的基本形式
+\[
+  \varphi(\vec r,t)=A e^{\dfrac{i}{\hbar}(\vec p\cdot\vec r-Et)}.
+\]
+其相位 $\theta=\dfrac{1}{\hbar}(\vec p\cdot\vec r-Et)$ 的空间梯度给出动量、时间导数的负值给出能量：
+\[
+  \vec p=\hbar\nabla\theta,
+  \qquad
+  E=-\hbar\dfrac{\partial\theta}{\partial t}.
+\]
+也就是说，平面波的相位里已经同时编码了粒子的动量与能量。
 
-不过再怎么神乎其神，量子力学始终和经典力学保持着惊人的统一性，也就是力学方程仍然存在，经典力学和量子力学间已经满足某种不改变单调性的映射关系。
+平面波只描述自由粒子。对处在外势 $V(\vec r)$ 中的粒子，经典轨道由 Hamilton--Jacobi 方程支配，其主函数（作用量）$S(\vec r,t)$ 满足
+\[
+  \dfrac{\partial S}{\partial t}
+  +\dfrac{(\nabla S)^2}{2m}+V(\vec r)=0.
+\]
+自由粒子的解 $S=\vec p\cdot\vec r-Et$ 恰好给出上面的平面波；据此把相位一般化，波函数写成
+\[
+  \varphi(\vec r,t)=A e^{\dfrac{i}{\hbar}S(\vec r,t)}.
+\]
+这一步就是经典力学与量子力学之间的映射：相位的空间梯度 $\nabla S$ 就是局域动量 $\vec p$，能量是 $-\partial_t S$。Hamilton--Jacobi 方程给出的不是一个点，而是一整族特征线（轨道），这族轨道的分布才是接下来要谈的内容——单条轨道只有轨迹，本身没有密度。
 
-相信很多人听说量子力学的第一反应都是双缝干涉吧，确实我也是，利用三角函数解双缝干涉给出了第一个波动的力学解，我们设两缝在屏上某点的振幅分别为
-\[
-E_1=E_0\cos(\omega t),\qquad E_2=E_0\cos(\omega t+\delta),
-\]
-其中 \(\delta\) 为相位差（由程差 \(\Delta r\) 给出 \(\delta=\dfrac{2\pi}{\lambda}\Delta r\)）。叠加后总振幅
-\[
-E=E_1+E_2=2E_0\cos\left(\dfrac{\delta}{2}\right)\cos\left(\omega t+\dfrac{\delta}{2}\right).
-\]
-因此强度（与振幅平方成正比）满足
-\[
-I\propto \left[2E_0\cos\left(\dfrac{\delta}{2}\right)\right]^2,
-\]
-即
-\[
-I=I_{\max}\cos^2\left(\dfrac{\delta}{2}\right)
-=I_{\max}\cos^2\left(\dfrac{\pi\Delta r}{\lambda}\right).
-\]
+\subsection{指前因子与波函数的统计意义}
 
-这个结果揭示了条纹分布的本质：相位差决定明暗，而这正是后续波函数相位思想的起点。
-
-为了把三角函数叠加写得更紧凑，我们引入欧拉公式
+现在来追问指前因子 $A$ 的物理含义。它完全可以是一个复数 $A=R e^{i\beta}$；但其中常数相位 $\beta$ 只是把所有相位整体平移，不改变任何可观测的梯度，可以并入 $\theta$，真正待定的是模 $R\ge 0$。给轨道族中的每条轨道一个初始标签 $\vec a$，轨道写成
 \[
-e^{i\theta}=\cos\theta+i\sin\theta,
-\qquad
-\cos\theta=\dfrac{e^{i\theta}+e^{-i\theta}}{2}.
+  \vec r=\vec R(t;\vec a),
+  \qquad
+  \vec R(0;\vec a)=\vec a.
 \]
-于是双缝振幅可改写为复指数和
+设初始标签空间中的一小块 $\mathrm d^3a$ 携带权重 $w(\vec a)\,\mathrm d^3a$，定义空间中的权重密度 $\rho(\vec r,t)$，使得对任意体积 $V$，
 \[
-\tilde E=E_0e^{i\omega t}+E_0e^{i(\omega t+\delta)}
-=2E_0e^{i(\omega t+\delta/2)}\cos\left(\dfrac{\delta}{2}\right),
-\]
-其模平方直接给出同样的干涉强度公式。这也是量子力学中广泛使用复波函数表示的计算优势所在。
-
-基于双缝干涉中的程差 \(\Delta r\)，我们可以把复指数里的位移变量明确写成空间位置矢量 \(\vec{r}\)。
-对于沿传播方向的一维情形，\(k r\) 就是相位 \(\phi\) 的空间部分；更一般的三维形式应写为 \(\vec{k}\cdot\vec{r}\)。
-两条路径在屏上同一点的相位差也正来自位移差：
-\[
-\delta=\vec{k}\cdot(\vec{r}_2-\vec{r}_1)\approx k\Delta r.
-\]
-这说明复指数中的 \(r\) 不是抽象参数，而是决定干涉条纹位置的几何位移量。
-
-
-这时候再仔细观察我们得到的波函数其中复指数的部分，我们发现它包含了一个粒子在空间中所有的信息。在波动力学中，一般地波函数可以表示为：
-\[
-\varphi = A e^{-i(kr+\omega t)}
-\]
-
-从德布罗意方程和简谐运动的力学特征，我们可以了解到波数/角频率和动量/能量存在着线性关系，所以上式也可以写为如下形式：
-\[
-\varphi = A e^{-\dfrac{i}{\hbar}(\vec{p}\cdot \vec{r}+Et)}
-\]
-
-为推广到更一般的情况，利用作用量，波尔假设波函数一般表达为的格式：
-\[
-\varphi = A e^{-\dfrac{i}{\hbar}[S(r,t)]}
-\]
-这里$S(r,t)$是作用量，没错，就是最小作用量原理的那个作用量。而这个就是经典力学和量子力学的映射关系。
-
-但是这里$A$却还是一个没有被锚定的量，我们假定它是个复数，所以先把 \(A\) 写成模和相位：
-\[
-A(\vec r,t)=R(\vec r,t)e^{i\beta(\vec r,t)},\qquad R\ge 0.
-\]
-我们发现其复数部分也就起到一个相位的作用，没有影响，真正有影响的还是实部，这就又退回到了原点。所以我们接下来假定 \(A\) 是实数：
-\[
-\varphi=A\,e^{i\theta}.
-\]
-由最小作用量原理，经典轨道满足 Hamilton--Jacobi 方程。对自由粒子，
-\[
-\frac{\partial S}{\partial t}
-+\frac{(\nabla S)^2}{2m}=0.
-\]
-相位梯度给出局域动量，按符号约定可写成
-\[
-\vec p=\hbar\nabla\theta,
-\qquad
-\vec v=\frac{\vec p}{m}
-=\frac{\hbar}{m}\nabla\theta.
-\]
-这一步只把相位的空间梯度解释为轨道速度场；单条轨道仍然只是一条轨迹，本身没有密度。
-
-要谈密度，必须从一条轨道过渡到一族轨道。Hamilton--Jacobi 方程给出的不是一个点，而是一族特征线；给这族轨道中的每条轨道一个初始标签 \(\vec a\)，轨道写成
-\[
-\vec r=\vec R(t;\vec a),
-\qquad
-\vec R(0;\vec a)=\vec a.
-\]
-每条轨道携带一个初始权重 \(w(\vec a)\,\mathrm d^3a\)。这个权重不是轨道方程本身推出来的，而是描述轨道族分布时必须额外给定的初始数据；它表示初始标签空间中的一小块 \(\mathrm d^3a\) 对应多少权重。定义空间中的权重密度 \(\rho(\vec r,t)\)，使得对任意体积 \(V\)，
-\[
-\int_V \rho(\vec r,t)\,\mathrm d^3r
-=
-\int_{\vec R(t;\vec a)\in V}
-w(\vec a)\,\mathrm d^3a.
+  \int_V \rho(\vec r,t)\,\mathrm d^3r
+  =
+  \int_{\vec R(t;\vec a)\in V}
+  w(\vec a)\,\mathrm d^3a.
 \]
 若轨道映射局部可逆，记雅可比
 \[
-J=\det\left(\frac{\partial R_i}{\partial a_j}\right),
+  J=\det\left(\dfrac{\partial R_i}{\partial a_j}\right),
 \]
 则
 \[
-\rho(\vec R(t;\vec a),t)\,J=w(\vec a).
+  \rho(\vec R(t;\vec a),t)\,J=w(\vec a).
 \]
-对时间求导，就得到连续性方程
+对时间求导，权重守恒立即转化为连续性方程
 \[
-\frac{\partial \rho}{\partial t}
-+\nabla\cdot(\rho\vec v)=0.
+  \dfrac{\partial \rho}{\partial t}
+  +\nabla\cdot(\rho\vec v)=0,
+  \qquad
+  \vec v=\dfrac{\vec p}{m}=\dfrac{\hbar}{m}\nabla\theta.
 \]
-所以连续性方程不是“单条轨道有密度”，而是“轨道族权重在流动中守恒”的数学表达。若只取一条轨道，权重分布就是奇异的；通常取光滑分布，才得到连续的 \(\rho(\vec r,t)\)。
+所以连续性方程是“轨道族权重在流动中守恒”的数学表达，不是“单条轨道有密度”；通常取光滑权重分布，才得到连续的 $\rho$。
 
-现在把这个权重密度锚定到复振幅的模上：
+把双缝给出的强度规则搬到物质波上：干涉强度由振幅模平方决定，因而粒子在空间中的分布密度应当是 $|A|^2$。取 $A$ 为实、非负，令 $R=\sqrt{\rho}$，就得到波函数的数理意义：
 \[
-\rho=A^2=\varphi^*\varphi=|\varphi|^2
-\longrightarrow
-A=\sqrt{\rho}
-\longrightarrow
-\varphi=\sqrt{\rho}\,e^{i\theta}.
+  \boxed{
+  \varphi(\vec r,t)=\sqrt{\rho(\vec r,t)}\,e^{i\theta(\vec r,t)},
+  \qquad
+  |\varphi|^2=\rho,
+  \qquad
+  \vec p=\hbar\nabla\theta.
+  }
 \]
-这一步不是把 \(\rho\) 预先命名为某种已知量，而是用轨道族的权重密度来固定 \(A\) 的模：\(A\) 不再是任意常数，而是权重密度的平方根。相位方程决定 \(\theta\) 的梯度，连续性方程决定 \(\rho\) 的分布；两者耦合，但整体尺度仍有一个自由度。
+也就是说，波函数是一支复振幅：模的平方 $|\varphi|^2$ 给出粒子在空间中的概率密度（权重密度），相位的梯度给出局域动量，而两者被连续性方程绑在同一条流动里。这一步不是把 $\rho$ 预先命名为已知量，而是用轨道族的权重守恒固定了 $A$ 的模——相位方程决定 $\theta$ 的梯度，连续性方程决定 $\rho$ 的分布，二者耦合，整体尺度仍留一个自由度。
 
-若这族轨道带有固定总权重
+这个自由度由归一化固定。连续性方程保证总权重
 \[
-Q=\int_{\text{全空间}}\rho(\vec r,t)\,\mathrm d^3r
-=\int_{\text{全空间}}|\varphi|^2\,\mathrm d^3r,
+  Q=\int_{\text{全空间}}\rho(\vec r,t)\,\mathrm d^3r
+  =\int_{\text{全空间}}|\varphi|^2\,\mathrm d^3r
 \]
-那么 \(A\) 的整体倍数由 \(Q\) 固定。取 \(Q=1\) 只是选择权重单位。整体相位不进入 \(\rho\) 和 \(\vec v\)，所以它不可锚定，也不需要锚定。
+不随时间改变；对单个粒子取 $Q=1$，于是 $|\varphi(\vec r,t)|^2\,\mathrm d^3r$ 就是 $t$ 时刻在 $\mathrm d^3r$ 内找到该粒子的概率，这便是玻恩统计解释。整体相位不进入 $\rho$ 与 $\vec v$，所以它不可锚定，也不需要锚定。
 
-若 \(A\) 是常数，则 \(\rho\) 是常数，全空间积分发散；这对应一个总权重无穷大的理想化平面波。若要求总权重有限，\(A\) 就不能保持常数，而必须有包络：
+若 $A$ 是常数，则 $\rho$ 是常数，全空间积分发散，只能算一个总权重无穷大的理想化平面波。若要求总权重有限，$A$ 就不能保持常数，而必须把不同波数的平面波叠起来：
 \[
-\varphi(\vec r,t)
-=\int \tilde\varphi(\vec k)\,
-e^{i(\vec k\cdot\vec r-\omega t)}
-\,\mathrm d^3k.
+  \varphi(\vec r,t)
+  =\int \tilde\varphi(\vec k)\,
+  e^{i(\vec k\cdot\vec r-\omega t)}
+  \,\mathrm d^3k,
+  \qquad
+  \omega=\dfrac{\hbar k^2}{2m}.
 \]
-所谓波包，在这里不是先验假设，而是“总权重有限”与连续性方程共同要求的结果。
+不同波数以不同速度行进，叠加出的包络就是波包，并会随时间逐渐扩散。所谓波包，在这里不是先验假设，而是“总权重有限”与线性叠加共同要求的结果；常数振幅平面波只是它的无限展宽极限。
 
-至此，\(A\) 的锚定方式已经明确：
-\[
-\boxed{
-\begin{aligned}
-&A\text{ 的相位中，整体常数不可锚定，其余部分可与作用量相位重新分配};\\
-&A\text{ 的模由轨道族权重密度锚定：}A=\sqrt{\rho};\\
-&\rho\text{ 是轨道族权重测度在空间中的推前密度，不是单条轨道的属性};\\
-&\rho\text{ 满足连续性方程，其整体尺度由固定总权重 }Q\text{ 固定};\\
-&\text{常数振幅平面波只是 }Q\to\infty\text{ 的理想极限，有限 }Q\text{ 必为有包络的振幅分布。}
-\end{aligned}
-}
-\]
+至此，指前因子 $A$ 的锚定方式已经明确：$A$ 的常数相位不可锚定，整体模由归一化固定；模的分布 $|A|^2=\rho$ 是轨道族权重密度，满足连续性方程；真实的局域粒子必为有包络的波包。量子化就藏在这一套语言里：$\hbar$ 通过德布罗意关系进入相位，束缚与边界条件再把连续的波数筛成分立的能级。至于波函数在势场中怎样随时间演化，还需要一条运动方程，这正是下一节薛定谔方程的任务。
 
-因此，由 \(A e^{-iS/\hbar}\) 继续往下推，得到的不是“给 \(A\) 随便配一个已知解释”，而是：\(A\) 的模是轨道族权重密度的平方根，\(A\) 的整体尺度由总权重固定，整体相位不可锚定；相位梯度给流动速度，权重密度给振幅分布。
+
+\subsection{算符与不确定关系}
 
 波函数 $\Psi$ 包含了体系中一切可能的信息，但要从这些信息中提取出实验测得的数值，就必须引入算符。在波动力学的公设下，每一个经典力学量 $F(\vec{r}, \vec{p})$ 都被对应为一个线性算符 $\hat{F}$，构造规则是把动量替换为动量算符：
 \[
@@ -4401,6 +4370,8 @@ e^{i(\vec k\cdot\vec r-\omega t)}
 这个不等式揭示了一个深刻的几何事实：$x$ 空间与 $p$ 空间之间存在傅里叶对偶关系。想要把波包在空间上“挤”得越窄，就必须在动量空间中间拉开越多的波长分量。波动力学没有禁止你同时知道位置和动量，而是告诉你这两个概念本就不是相互独立的——它们是同一个态在两个对偶表象中投影的宽度。这不是技术的局限，而是波动语言自身携带的语法规则。
 
 
+\subsection{与统计力学的呼应}
+
 当我们回头把波动力学与之前讨论的统计力学放在一起，会发现一幅更大的图景正在浮现。统计力学用概率分布 $P_i = e^{-\beta E_i}/Z$ 描述热平衡系统，其核心是用最大熵原理在给定平均能量约束下寻找最无偏的分布；波动力学用波函数 $\Psi$ 描述单个量子系统，其核心是薛定谔方程给出态的确定性演化。
 
 两者表面上风马牛不相及，但当一个量子系统与热库接触，或者当我们从量子统计的视角去计算配分函数 $Z = \sum_n e^{-\beta E_n}$ 时，能级 $E_n$ 的数值正是从波动力学——从某一具体势场下的定态薛定谔方程——解出来的。波动力学负责提供微观能谱，统计力学负责在此基础上做系综平均。一个是微观世界的剧本，一个是宏观观众的统计。两者合在一起，才构成了从原子到物质、从量子到热力学的完整叙事。
@@ -4415,8 +4386,8 @@ e^{i(\vec k\cdot\vec r-\omega t)}
 有了波函数的基本形式，我们就可以着手建立量子力学体系了，要描述波函数普遍符合的数学规律，我们从最简单的自由粒子的考虑起，不难看出对波函数求导我们可以得到该粒子在此时此地的动量和能量：
 \[
 \begin{cases}
-\dfrac{\partial\varphi}{\partial t}=-\dfrac{iE}{\hbar}A e^{-\dfrac{i}{\hbar}(p\cdot r+Et)}\\[0.8em]
-\nabla\varphi=-\dfrac{ip}{\hbar}A e^{-\dfrac{i}{\hbar}(p\cdot r+Et)}
+\dfrac{\partial\varphi}{\partial t}=-\dfrac{iE}{\hbar}A e^{\dfrac{i}{\hbar}(p\cdot r-Et)}\\[0.8em]
+\nabla\varphi=\dfrac{ip}{\hbar}A e^{\dfrac{i}{\hbar}(p\cdot r-Et)}
 \end{cases}
 \]
 
@@ -4605,113 +4576,169 @@ e^{-\frac{m\omega}{2\hbar}x^2}
 \]
 谐振子能谱最引人注目的特点是\textbf{等间距性}：相邻能级之差恒为 $\hbar\omega$。这个特征使得谐振子可以看作一个“量子化的弹簧”，其能量只能一份一份地增加或减少，每一份的大小恰好是 $\hbar\omega$。而基态能量 $E_0 = \dfrac{1}{2}\hbar\omega$ 再次表明，即使处于绝对零度，谐振子也不会完全静止——这个零点能是量子涨落的物理想象。
 
-\subsection{一维无限深方势阱}
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.8\linewidth]{file-cache/image-20261227150640.png}
+  \caption{谐振子波函数和坐标的关系}
+\end{figure}
+ 
+
+\subsection{一维有限深方势阱}
 
 量子力学语言下计算的结果自然呈现出量子化的特征，我们现在来计算一个更加常见的模型——一个粒子被束缚在势阱中。
- \begin{figure}[htbp]
+
+\begin{wrapfigure}{L}{0.36\textwidth}
+\begin{minipage}{\linewidth}
   \centering
-  \includegraphics[width=0.8\linewidth]{file-cache/image-20261223083530.png}
-  \caption{一维有限深方势阱}
-\end{figure}
-考虑一个离子处于一个能量为$V_0$的势阱中，意味着离子需要消耗$V_0$的能量才能从势阱中逃走，这时候我们不难写出势函数：
+  \begin{tikzpicture}[>=Stealth,scale=0.9,font=\small]
+    \draw[thick] (-1.4,1.4) -- (0,1.4) -- (0,0) -- (2,0) -- (2,1.4) -- (3.05,1.4);
+    \draw[->] (-1.4,0) -- (3.35,0) node[right] {$x$};
+    \draw[->] (-1.4,0) -- (-1.4,1.9) node[above] {$V(x)$};
+    \node at (-0.7,1.58) {$V_0$};
+    \node[below] at (0,0) {$0$};
+    \node[below] at (2,0) {$a$};
+  \end{tikzpicture}
+  \captionof{figure}{一维有限深方势阱}
+  \label{fig:finite-well-pot}
+  \end{minipage}
+\end{wrapfigure}
+
+考虑一个粒子处于深度为$V_0$的势阱中（图\ref{fig:finite-well-pot}），阱外势能比阱内高$V_0$，粒子需要消耗$V_0$的能量才能从势阱中逃走。不失一般性把阱内势能取为零，于是势函数可以写成
 \[
 V(x) = \begin{cases}
 0, & 0 < x < a,\\
 V_0, & \text{其他}.
 \end{cases}
 \]
-所以不难写出薛定谔方程，考虑到势函数是分段的，我们把薛定谔方程也写成分段函数的形式：
+势函数是分段的，薛定谔方程也跟着分段：
 \[
 -\dfrac{\hbar^2}{2m}\dfrac{d^2\psi(x)}{dx^2}+V(x)\psi(x)=E\psi(x)
-\longrightarrow 
+\longrightarrow
 \begin{cases}
--\dfrac{\hbar^2}{2m}\psi''(x)=E\psi(x), & 0 < x < a,\\
+-\dfrac{\hbar^2}{2m}\psi''(x)=E\psi(x), & 0 < x < a,\\[4pt]
 -\dfrac{\hbar^2}{2m}\psi''(x)+V_0\psi(x)=E\psi(x), & \text{其他}.
 \end{cases}
 \]
-这样看着太乱，我们简化一下：
+这样看着太乱，其实两个区域只是势能相差一个常数，把所在区域的势能统一记作$V$，方程就缩成一行：
 \[
+\psi''(x)+\dfrac{2m(E-V)}{\hbar^2}\psi(x)=0.
+\]
+按$E$与$V$的大小关系，它的通解分三种情形：
+\[
+\psi(x)=
 \begin{cases}
-\psi''(x)+k_1\psi(x)=0, & 0 < x < a,\\
-\psi''(x)+k_2\psi(x)=0, & \text{其他}.
+A e^{ikx}+B e^{-ikx}, & E>V,\\[4pt]
+C+Dx, & E=V,\\[4pt]
+A e^{\kappa x}+B e^{-\kappa x}, & E<V,
 \end{cases}
+\qquad
+k=\sqrt{\dfrac{2m(E-V)}{\hbar^2}},\qquad
+\kappa=\sqrt{\dfrac{2m(V-E)}{\hbar^2}}.
 \]
-\begin{figure}[htbp]
-  \centering
-  \includegraphics[width=0.8\linewidth]{file-cache/image-20261223083202.png}
-  \caption{一维无限深方势阱}
-\end{figure}
- 
-这就是简单的二阶微分方程，所以，定态薛定谔方程简化为
+$E>V$时$k$为实数，解是振荡的；$E<V$时把波数换成虚数$k=i\kappa$，振荡解立刻变成实指数解；$E=V$时退化成线性函数。三种情形合起来覆盖了所有区域，接下来只需把这同一个通解套用到势阱内外。
+
+先看束缚态：粒子被关在阱里，能量应满足$0<E<V_0$。阱内$V=0$、$E>V$，用第一行；阱外$V=V_0$、$E<V$，用第三行，相应的波数分别是
 \[
-\dfrac{\mathrm{d}^2 \psi}{\mathrm{d}x^2} + k^2 \psi = 0
+k=\sqrt{\dfrac{2mE}{\hbar^2}},\qquad
+\kappa=\sqrt{\dfrac{2m(V_0-E)}{\hbar^2}}.
 \]
-这就是个简单的微分方程，它的通解是正弦与余弦的线性组合。
+为了满足波函数在无穷远处有限（可归一化），阱外只能保留向远处衰减的指数项，砍掉$x\to-\infty$和$x\to+\infty$时发散的项：
 \[
-\psi(x) = A \sin(kx)+B\cos(kx)
-\]
-考虑边界条件：波函数必须在边界上连续，而在无限深势阱外波函数必须为零，因此
-\[
-\psi(0) = \psi(a) =0
-\Longrightarrow
-A \sin(ka)+B\cos(ka)=A \sin(0)+B\cos(0) =0 \\
-\Longrightarrow
+\psi(x)=
 \begin{cases}
-B=0\\
-k a = n\pi , \qquad n = 1, 2, 3, \ldots
+C e^{\kappa x}, & x<0,\\[4pt]
+A\sin(kx)+B\cos(kx), & 0<x<a,\\[4pt]
+D e^{-\kappa(x-a)}, & x>a.
 \end{cases}
 \]
-考虑归一化，计算得到$A$，最终得到归一化波函数和呈分立结构的能量本征值：
+这里把阱内的振荡解写成$\sin$与$\cos$的实组合，便于和边界条件对照；整体归一化常数由归一化条件定出，不影响下面的定解。
+
+势阱壁只有有限高$V_0$，不是无限深的硬墙，波函数没有理由在$x=0$与$x=a$处归零，它只需在两侧连续；薛定谔方程是二阶方程，还要求一阶导数也连续。把这两个条件分别写在两个界面上：
 \[
-\psi_n(x) = \sqrt{\dfrac{2}{a}} \sin\left(\dfrac{n\pi x}{a}\right) \qquad E_n = \dfrac{\hbar^2 k_n^2}{2m} = \dfrac{n^2 \pi^2 \hbar^2}{2ma^2}.
+\begin{gathered}
+x=0:\quad C=B,\qquad kA=\kappa C,\\
+x=a:\quad A\sin(ka)+B\cos(ka)=D,\qquad kA\cos(ka)-kB\sin(ka)=-\kappa D.
+\end{gathered}
 \]
+从$x=0$的两式解出$B=C$、$A=\kappa C/k$，代入$x=a$的两式并消去$D$，整理得
+\[
+\tan(ka)=\dfrac{2k\kappa}{k^2-\kappa^2},
+\qquad
+k^2+\kappa^2=\dfrac{2mV_0}{\hbar^2}.
+\]
+后一式约束两个波数之和，前一式把$k$锁定在一组离散值上，能量随之分立。有限深势阱的束缚态能级依然是量子化的，但数目有限，约为$a\sqrt{2mV_0}/(\pi\hbar)$量级；一般写不出$k$的解析表达式，只能数值求解。
 
-这个结果揭示了波动力学最核心的一个特征：\textbf{束缚态的能级是量子化的}。这不是凭空加入的人为规则，而是边界条件施加在波动方程上的自然结果。就像一根两端固定的琴弦只能发出特定频率的谐音，被束缚在势阱中的物质波也只能以特定的能量振动。基态 $n=1$ 的能量不为零，这称为零点能，其根源正是位置-动量不确定关系所要求的：粒子被束缚得越紧，其动量涨落就越大，从而必须保有最低限度的动能。
-
-\begin{figure}[htbp]
+\begin{wrapfigure}{R}{0.45\textwidth}
+\begin{minipage}{\linewidth}
   \centering
-  \includegraphics[width=0.8\linewidth]{file-cache/image-20261223083447.png}
-  \caption{不同能级的波函数}
-\end{figure}
+  \begin{tikzpicture}[>=Stealth,scale=0.85,font=\small]
+    \draw[thick] (-1.4,1.5) -- (0,1.5) -- (0,0) -- (2,0) -- (2,1.5) -- (3.05,1.5);
+    \draw[->] (-1.5,0) -- (3.35,0) node[right] {$x$};
+    \draw[->] (-1.5,0) -- (-1.5,2.0) node[above] {$V(x)$};
+    \node at (-0.75,1.65) {$V_0$};
+    \node[below] at (0,0) {$0$};
+    \node[below] at (2,0) {$a$};
+    \draw[dashed] (-1.4,0.5) -- (3.25,0.5) node[right] {$E$};
+    \draw[very thick] plot[domain=-1.4:0,samples=50]
+      (\x,{0.5+0.5*0.6967*exp(0.8237*\x)});
+    \draw[very thick] plot[domain=0:2,samples=100]
+      (\x,{0.5+0.5*cos(45.8366*(\x-1))});
+    \draw[very thick] plot[domain=2:3.05,samples=50]
+      (\x,{0.5+0.5*0.6967*exp(-0.8237*(\x-2))});
+    \node at (1.0,1.22) {$\psi(x)$};
+  \end{tikzpicture}
+  \captionof{figure}{有限深势阱中束缚态的波函数，阱外是衰减的指数尾巴}
+  \label{fig:finite-well-psi}
+  \end{minipage}
+\end{wrapfigure}
 
+图\ref{fig:finite-well-psi}用$ka/2=0.8$的基态解画出了这个波函数。最值得注意的不是阱内的余弦形振荡，而是势阱外并没有一刀切为零：波函数以指数尾巴伸进$x<0$和$x>a$的区域。只要$V_0$有限，$\kappa$就有限，尾巴就衰减不到零，粒子有一定概率出现在经典力学不允许它出现的区域。这就是\textbf{量子隧穿}的雏形：经典粒子撞上能量高于自身的势垒必定被弹回，而波动解却允许指数尾巴渗进势垒内部；势垒足够薄时，这团波能从另一端“冒”出来，重新成为自由传播的波。$\alpha$粒子从原子核的库仑势垒逃逸、扫描隧道显微镜探测单原子轮廓，都依靠这一效应。
 
-
-
-
-现在来看波动力学最反直觉，也最体现其波动本质的现象：隧穿效应。考虑一个一维方势垒
+无限深势阱只是$V_0\to\infty$的理想极限。此时$\kappa=\sqrt{2m(V_0-E)}/\hbar\to\infty$，超越方程右端$2k\kappa/(k^2-\kappa^2)\to0$，于是
 \[
-V(x) = \begin{cases}
-V_0, & 0 < x < a,\\
-0, & \text{其他}.
-\end{cases}
+\tan(ka)\to0
+\quad\Longrightarrow\quad
+ka=n\pi,\qquad n=1,2,3,\ldots
 \]
-设粒子能量 $E < V_0$。按经典力学的判断，这样的粒子绝不可能穿越势垒，它就像撞上一堵墙一样必然被反弹。但波动力学给出完全不同的答案。
-
-假设粒子从左侧入射。在 $x < 0$ 区域，波函数可以写成入射波与反射波的叠加：
+指数尾巴的衰减长度$1/\kappa\to0$，波函数在阱壁外迅速归零，退回“边界上波函数为零”的硬墙条件。归一化后得到熟悉的无限深势阱结果：
 \[
-\psi(x) = A e^{ikx} + B e^{-ikx}, \quad k = \dfrac{\sqrt{2mE}}{\hbar}.
-\]
-在势垒内部 $0 < x < a$，$E < V_0$，经典动量是虚数，薛定谔方程的解变为指数函数：
-\[
-\psi(x) = C e^{\kappa x} + D e^{-\kappa x}, \quad \kappa = \dfrac{\sqrt{2m(V_0 - E)}}{\hbar}.
-\]
-在 $x > a$ 区域，仅有透射波
-\[
-\psi(x) = F e^{ikx}.
-\]
-利用 $x = 0$ 和 $x = a$ 处波函数及其导数连续的边界条件,可以解出各系数之间的比值。最关键的物理量是透射系数
-\[
-T = \dfrac{|F|^2}{|A|^2}.
-\]
-计算表明，$T$ 并不为零。对于宽而高的势垒 ($\kappa a \gg 1$)，隧穿概率近似为
-\[
-T \approx e^{-2\kappa a}.
+\boxed{\psi_n(x) = \sqrt{\dfrac{2}{a}} \sin\left(\dfrac{n\pi x}{a}\right)},\qquad
+\boxed{E_n = \dfrac{\hbar^2 k_n^2}{2m} = \dfrac{n^2 \pi^2 \hbar^2}{2ma^2}}.
 \]
 
-这一结果彻底颠覆了经典直觉。在波动力学的图景里，粒子不再是一个刚性小球，而是一团弥漫在空间中的波。这团波在遇到势垒时，不会在界面上戛然而止，而是会以指数衰减的形式渗入势垒内部。如果势垒足够薄，这团波就能从另一端“冒”出来，重新形成一个自由传播的波包。这就解释了为什么 $\alpha$ 粒子能够从原子核的库仑势垒中逃逸，也解释了扫描隧道显微镜如何通过探测这一微弱隧穿电流来“看见”单个原子的轮廓。隧穿效应不是量子力学中的一个稀有特例，而是波动方程面对边界时，所给出的最自然的答案。
+\begin{wrapfigure}{R}{0.44\textwidth}
+\begin{minipage}{\linewidth}
+  \centering
+  \begin{tikzpicture}[>=Stealth,scale=1.1,font=\small]
+    \draw[very thick] (0,0) -- (0,2.95);
+    \draw[very thick] (2,0) -- (2,2.95);
+    \node[above] at (0,2.95) {$V_0$};
+    \node[above] at (2,2.95) {$V_0$};
+    \draw[->] (-0.75,0) -- (2.75,0) node[right] {$x$};
+    \node[below] at (0,0) {$0$};
+    \node[below] at (2,0) {$a$};
+    \draw[dashed] (-0.75,0.5) -- (2.75,0.5);
+    \draw[very thick] plot[domain=-0.75:0,samples=40] (\x,{0.5+0.174*exp(1.134*\x)});
+    \draw[very thick] plot[domain=0:2,samples=100] (\x,{0.5+0.28*cos(51.5662*(\x-1))});
+    \draw[very thick] plot[domain=2:2.75,samples=40] (\x,{0.5+0.174*exp(-1.134*(\x-2))});
+    \node[left] at (-0.8,0.5) {$E_1$};
+    \draw[dashed] (-0.75,1.4) -- (2.75,1.4);
+    \draw[very thick] plot[domain=-0.75:0,samples=40] (\x,{1.4-0.2545*exp(0.916*\x)});
+    \draw[very thick] plot[domain=0:2,samples=100] (\x,{1.4+0.28*sin(114.5916*(\x-1))});
+    \draw[very thick] plot[domain=2:2.75,samples=40] (\x,{1.4+0.2545*exp(-0.916*(\x-2))});
+    \node[left] at (-0.8,1.4) {$E_2$};
+    \draw[dashed] (-0.75,2.4) -- (2.75,2.4);
+    \draw[very thick] plot[domain=-0.75:0,samples=40] (\x,{2.4-0.2511*exp(1.777*\x)});
+    \draw[very thick] plot[domain=0:2,samples=120] (\x,{2.4+0.28*cos(206.265*(\x-1))});
+    \draw[very thick] plot[domain=2:2.75,samples=40] (\x,{2.4-0.2511*exp(-1.777*(\x-2))});
+    \node[left] at (-0.8,2.4) {$E_3$};
+  \end{tikzpicture}
+  \captionof{figure}{有限深势阱中前三个能级的波函数，阱外为指数尾巴}
+  \label{fig:inf-well-psi}
+  \end{minipage}
+\end{wrapfigure}
 
-
-
+图\ref{fig:inf-well-psi}画出了有限深势阱中前三个束缚态：能级越高，阱内节点越多，但每条曲线在阱外都还留着指数尾巴；当$V_0\to\infty$时这些尾巴收为零，才退回$x=0$和$x=a$处严格为零的琴弦图像。这个结果揭示了波动力学最核心的一个特征：\textbf{束缚态的能级是量子化的}。这不是凭空加入的人为规则，而是边界条件施加在波动方程上的自然结果。基态$n=1$的能量不为零，这称为零点能，其根源正是位置-动量不确定关系所要求的：粒子被束缚得越紧，其动量涨落就越大，从而必须保有最低限度的动能。
 
 \subsection{薛定谔方程求解氢原子：从分离变量到本征解}
 
